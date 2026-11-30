@@ -210,16 +210,17 @@ function renderSuggestForm(categories) {
       <div class="beyond-academics-form-notice" role="status" hidden></div>
       <form class="beyond-academics-suggest-form" method="post">
         <div class="beyond-academics-suggest-grid">
-          <div class="beyond-academics-field"><label for="ba-name">Competition name <span aria-hidden="true">*</span></label><input id="ba-name" name="ba_name" type="text" maxlength="200" required /></div>
-          <div class="beyond-academics-field"><label for="ba-link">Official website link <span aria-hidden="true">*</span></label><input id="ba-link" name="ba_link" type="url" placeholder="https://" maxlength="500" required /></div>
+          <div class="beyond-academics-field"><label for="ba-name">Competition name <span aria-hidden="true">*</span></label><input id="ba-name" name="ba_name" type="text" maxlength="200" /></div>
+          <div class="beyond-academics-field"><label for="ba-link">Official website link <span aria-hidden="true">*</span></label><input id="ba-link" name="ba_link" type="text" placeholder="https://" maxlength="500" /></div>
           <div class="beyond-academics-field"><label for="ba-domain">Domain</label><select id="ba-domain" name="ba_domain"><option value="">Not sure</option>${domains}<option value="Other">Other</option></select></div>
           <div class="beyond-academics-field"><label for="ba-age">Age or grade</label><input id="ba-age" name="ba_age" type="text" placeholder="For example: Grades 7–12 or ages 13–18" maxlength="100" /></div>
           <div class="beyond-academics-field"><label for="ba-participation">Participation</label><select id="ba-participation" name="ba_participation"><option value="">Not sure</option><option value="Individual">Individual</option><option value="Team">Team</option><option value="Individual or Team">Individual or Team</option></select></div>
           <div class="beyond-academics-field"><label for="ba-contact-name">Your name (optional)</label><input id="ba-contact-name" name="ba_contact_name" type="text" maxlength="120" autocomplete="name" /></div>
           <div class="beyond-academics-field beyond-academics-field-wide"><label for="ba-details">Details about the competition</label><textarea id="ba-details" name="ba_details" rows="5" maxlength="2000" placeholder="Who can take part, what the competition involves, when it usually runs, or anything else that would help us."></textarea></div>
-          <div class="beyond-academics-field beyond-academics-field-wide"><label for="ba-contact-email">Your email (optional)</label><input id="ba-contact-email" name="ba_contact_email" type="email" maxlength="200" autocomplete="email" /></div>
+          <div class="beyond-academics-field beyond-academics-field-wide"><label for="ba-contact-email">Your email (optional)</label><input id="ba-contact-email" name="ba_contact_email" type="text" maxlength="200" autocomplete="email" /></div>
         </div>
         <div class="beyond-academics-hp" aria-hidden="true"><label>Leave this field empty<input name="ba_hp" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="cf-turnstile" data-sitekey="${escapeHtml((window.BeyondAcademicsConfig && window.BeyondAcademicsConfig.turnstileSiteKey) || '')}" data-theme="light"></div>
         <button type="submit" class="beyond-academics-primary-button">Send suggestion</button>
         <p class="beyond-academics-form-note">Name and email are optional and only used if we need to follow up about your suggestion.</p>
       </form>
@@ -231,19 +232,42 @@ function setupSuggestForm() {
   if (!form) return;
   const notice = form.parentNode.querySelector('.beyond-academics-form-notice');
   const endpoint = (window.BeyondAcademicsConfig && window.BeyondAcademicsConfig.suggestEndpoint) || '';
+  const validator = window.jQuery && window.jQuery.fn.validate ? window.jQuery(form).validate({
+    errorClass: 'beyond-academics-field-error',
+    errorElement: 'span',
+    rules: {
+      ba_name: { required: true, minlength: 2, maxlength: 200 },
+      ba_link: { required: true, url: true, maxlength: 500 },
+      ba_age: { maxlength: 100 },
+      ba_contact_name: { maxlength: 120 },
+      ba_details: { maxlength: 2000 },
+      ba_contact_email: { email: true, maxlength: 200 }
+    },
+    messages: {
+      ba_name: { required: 'Please enter the competition name.', minlength: 'Please enter at least 2 characters.' },
+      ba_link: { required: 'Please enter the official website link.', url: 'Please enter a valid website URL.' },
+      ba_contact_email: { email: 'Please enter a valid email address.' }
+    }
+  }) : null;
   const show = (kind, message) => {
     notice.hidden = false;
     notice.className = `beyond-academics-form-notice is-${kind}`;
     notice.textContent = message;
   };
+  const visitorCount = document.querySelector('[data-visitor-count]');
+  const counterEndpoint = (window.BeyondAcademicsConfig && window.BeyondAcademicsConfig.counterEndpoint) || '';
+  if (visitorCount && counterEndpoint) fetch(counterEndpoint).then((response) => response.json()).then((data) => { if (data.success) visitorCount.textContent = Number(data.count).toLocaleString(); }).catch(() => {});
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (validator && !validator.form()) {
+      return;
+    }
     if (!endpoint) {
-      show('success', 'Preview only: this page is not connected to a server, so nothing was sent.');
-      form.reset();
+      show('error', 'The form service is not configured. Please contact us directly.');
       return;
     }
     const data = new FormData(form);
+    if (!data.get('cf-turnstile-response')) { show('error', 'Please complete the security check.'); button.disabled = false; return; }
     if (data.get('ba_hp')) {
       show('success', 'Thank you! We have received your suggestion and will review it.');
       form.reset();
@@ -253,14 +277,32 @@ function setupSuggestForm() {
     button.disabled = true;
     data.set('_subject', `New competition suggestion: ${data.get('ba_name') || ''}`);
     fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then((response) => {
-        if (!response.ok) throw new Error('Request failed');
-        show('success', 'Thank you! We have received your suggestion and will review it.');
+      .then((response) => response.json().then((body) => ({ ok: response.ok, body })))
+      .then(({ ok, body }) => {
+        if (!ok || !body.success) throw new Error(body.message || 'Request failed');
+        show('success', body.message || 'Thank you! We have received your suggestion and will review it.');
         form.reset();
       })
-      .catch(() => show('error', 'Something went wrong while sending your suggestion. Please try again.'))
+      .catch((error) => show('error', error.message || 'Something went wrong while sending your suggestion. Please try again.'))
       .then(() => { button.disabled = false; });
   });
+}
+
+function setupBackToTop() {
+  const backTop = document.querySelector('.beyond-academics-back-top');
+  if (!backTop) return;
+  const update = () => backTop.classList.toggle('is-visible', window.scrollY > window.innerHeight);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+function setupTurnstile() {
+  const widget = document.querySelector('.cf-turnstile:not([data-rendered])');
+  if (!widget || !window.turnstile) return;
+  const siteKey = widget.getAttribute('data-sitekey');
+  if (!siteKey) return;
+  window.turnstile.render(widget, { sitekey: siteKey, theme: 'light' });
+  widget.dataset.rendered = 'true';
 }
 
 function renderDomainGallery(categories) {
@@ -690,7 +732,7 @@ function buildHandbook(data) {
 
 
     ${renderSuggestForm(categories)}
-    <footer class="beyond-academics-disclaimer"><h2>Disclaimer</h2><p><em>Please note: This is a curated informational list of potential competition opportunities, not an endorsement by 10xTechClub. Competition details may change; always verify eligibility, dates, fees, and rules on the official competition website before participating.</em></p><p><a href="#handbook-directory">Back to handbook directory</a></p><a href="#top" class="beyond-academics-back-top" aria-label="Back to top">Back to top ↑</a></footer>
+    <footer class="beyond-academics-disclaimer"><h2>Disclaimer</h2><p><em>Please note: This is a curated informational list of potential competition opportunities, not an endorsement by 10xTechClub. Competition details may change; always verify eligibility, dates, fees, and rules on the official competition website before participating.</em></p><p><a href="#handbook-directory">Back to handbook directory</a></p><p class="beyond-academics-visitor-count">Page visits: <strong data-visitor-count>—</strong></p><a href="#top" class="beyond-academics-back-top" aria-label="Back to top">Back to top ↑</a></footer>
   </div>`;
 
 
@@ -720,6 +762,9 @@ function buildHandbook(data) {
   setupSpotlight();
   setupTilt();
   setupSuggestForm();
+  setupBackToTop();
+  setupTurnstile();
+  window.addEventListener('load', setupTurnstile, { once: true });
 
   // Setup master directory collapse/expand
   const masterToggle = document.getElementById('master-toggle');
