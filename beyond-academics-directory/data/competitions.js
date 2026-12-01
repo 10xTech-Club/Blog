@@ -1112,6 +1112,17 @@ window.BeyondAcademicsDirectoryData = {
           "best_for": "Real-world problem solving through design thinking",
           "official_website": "https://designforchangeindia.com",
           "verification_note": ""
+        },
+        {
+          "name": "vivo Ignite: Technology & Innovation Initiative 2026",
+          "category": "Innovation",
+          "level": "National",
+          "grades": "8–12 Years",
+          "format": "Individual / Team",
+          "difficulty": "⭐⭐⭐",
+          "best_for": "Developing innovative, technology-based solutions to real-world problems",
+          "official_website": "https://vivoignite.com/",
+          "verification_note": ""
         }
       ]
     },
