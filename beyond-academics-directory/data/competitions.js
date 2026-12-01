@@ -483,6 +483,50 @@ window.BeyondAcademicsDirectoryData = {
           "best_for": "Earth sciences",
           "official_website": "https://www.geosocindia.org/index.php/ieso/",
           "verification_note": ""
+        },
+        {
+          "name": "S.T. Yau Science Award",
+          "category": "Science & Research",
+          "level": "International",
+          "grades": "14–18 Years",
+          "format": "Individual / Team",
+          "difficulty": "⭐⭐⭐⭐",
+          "best_for": "Original scientific research, experimentation and presentation of research findings",
+          "official_website": "https://yauaward-asia.hk/",
+          "verification_note": ""
+        },
+        {
+          "name": "CREST Awards",
+          "category": "Science & Research",
+          "level": "International",
+          "grades": "3–19 Years",
+          "format": "Individual / Team",
+          "difficulty": "⭐ to ⭐⭐⭐⭐⭐",
+          "best_for": "Hands-on STEM projects, scientific investigation, problem-solving and innovation",
+          "official_website": "https://www.crestawards.org/",
+          "verification_note": ""
+        },
+        {
+          "name": "INSEF - Indian Science & Engineering Fair",
+          "category": "Science & Research",
+          "level": "National → International",
+          "grades": "5–12 Years",
+          "format": "Individual / Team",
+          "difficulty": "⭐⭐⭐⭐",
+          "best_for": "Original scientific research, experimentation and engineering prototypes addressing real-world problems",
+          "official_website": "https://www.sciencesociety.in/",
+          "verification_note": ""
+        },
+        {
+          "name": "Young Scientist Lab",
+          "category": "Science & Research",
+          "level": "International",
+          "grades": "10–14 Years",
+          "format": "Individual",
+          "difficulty": "⭐⭐⭐⭐",
+          "best_for": "Developing innovative solutions to real-world problems through science, technology and research",
+          "official_website": "https://youngscientistlab.com/",
+          "verification_note": ""
         }
       ]
     },
@@ -1114,7 +1158,7 @@ window.BeyondAcademicsDirectoryData = {
           "verification_note": ""
         },
         {
-          "name": "vivo Ignite: Technology & Innovation Initiative 2026",
+          "name": "Vivo Ignite",
           "category": "Innovation",
           "level": "National",
           "grades": "8–12 Years",
@@ -1122,6 +1166,17 @@ window.BeyondAcademicsDirectoryData = {
           "difficulty": "⭐⭐⭐",
           "best_for": "Developing innovative, technology-based solutions to real-world problems",
           "official_website": "https://vivoignite.com/",
+          "verification_note": ""
+        },
+        {
+          "name": "Plaksha Young Creators League",
+          "category": "Innovation",
+          "level": "National",
+          "grades": "8–12 Years",
+          "format": "Team",
+          "difficulty": "⭐⭐⭐⭐",
+          "best_for": "Identifying real-world problems and developing functional technology-based prototypes",
+          "official_website": "https://ycl.atplaksha.in/",
           "verification_note": ""
         }
       ]
@@ -1293,6 +1348,17 @@ window.BeyondAcademicsDirectoryData = {
           "difficulty": "⭐⭐⭐⭐",
           "best_for": "Startup ideas & entrepreneurship",
           "official_website": "https://oll.co/shark-tank-india-season-6-young-founders-special",
+          "verification_note": ""
+        },
+        {
+          "name": "The Diana Award",
+          "category": "Entrepreneurship & Social Innovation",
+          "level": "International",
+          "grades": "16–24 Years",
+          "format": "Individual",
+          "difficulty": "⭐⭐⭐⭐",
+          "best_for": "Youth leadership, community service and creating sustainable social impact",
+          "official_website": "https://diana-award.org.uk/our-programmes-and-initiatives/award-and-development/about-the-award/diana-award-nomination-centre",
           "verification_note": ""
         }
       ]
