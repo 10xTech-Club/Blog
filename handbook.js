@@ -598,7 +598,7 @@ function buildHandbook(data) {
 
   const tableControls = renderControls('master', categories, gradeOptions);
 
-  root.innerHTML = `<div class="beyond-academics-directory" id="top">
+  root.innerHTML = `<div class="beyond-academics-page-brand"><a class="beyond-academics-brand" href="https://10xtechclub.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit 10xTechClub main website"><img src="${assetBase}assets/images/10xtechclub-logo.png" alt="10xTechClub" width="300" height="56" /></a></div><div class="beyond-academics-directory" id="top">
     <header class="beyond-academics-hero">
       <div class="beyond-academics-hero-copy">
         <p class="beyond-academics-kicker">10xTechClub · Student handbook</p>

@@ -117,7 +117,7 @@
     background: var(--beyond-academics-bg);
     max-width: 1240px;
     margin: 0 auto;
-    padding: 20px 28px 64px;
+    padding: 8px 28px 64px;
     font: 1.02rem/1.72 var(--beyond-academics-font);
 }
 
@@ -158,13 +158,34 @@
 
 .beyond-academics-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.8fr);
     align-items: center;
     gap: 24px;
     padding: 26px 24px;
     margin-bottom: 24px;
     background: #eceffa;
     border-left: 4px solid var(--beyond-academics-accent);
+}
+
+.beyond-academics-brand {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    padding: 0;
+    background: transparent;
+}
+
+.beyond-academics-page-brand {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 14px 28px 0;
+}
+
+.beyond-academics-brand img {
+    display: block;
+    width: 250px;
+    height: auto;
+    object-fit: contain;
 }
 
 .beyond-academics-kicker {
@@ -326,6 +347,10 @@
 }
 
 @media (max-width: 760px) {
+    .beyond-academics-page-brand {
+        padding: 10px 16px 0;
+    }
+
     .beyond-academics-back-top {
         right: 16px;
         bottom: 16px;
@@ -1420,7 +1445,7 @@
 
 /* Editorial card theme */
 .beyond-academics-directory {
-    padding-top: 28px;
+    padding-top: 8px;
 }
 
 .beyond-academics-hero {
@@ -1428,6 +1453,12 @@
     background: linear-gradient(135deg, #e8edff 0%, #f6f8ff 100%);
     border-left: 0;
     border-radius: 24px;
+    overflow: hidden;
+}
+
+.beyond-academics-hero-copy,
+.beyond-academics-hero-figure {
+    min-width: 0;
 }
 
 .beyond-academics-hero h1 {
